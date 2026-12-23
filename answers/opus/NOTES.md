@@ -1,0 +1,23 @@
+# Open readings
+
+- t01: a value of zero encoded as the single byte 0x00 (R or S = [0]) is accepted, since that is the shortest DER encoding of 0; a zero-length R or S is rejected.
+- t03: the stack item may exceed 32 bits; only bit 31, bit 22 and the low 16 bits of it are looked at, higher bits are ignored.
+- t04: the general formula (spend >= coin + n) is used for n = 0 too; it always holds there, because a coin cannot be spent in a block before its own.
+- t05: with fewer than 11 previous blocks the median is the element at index count/2 of the sorted times (the upper middle for an even count), as in the code; "passed" is strict, nLockTime < height or median time.
+- t07: an empty last witness element is not an annex; success of the script itself is assumed (code 2 or 3); of the hash_type only the list of allowed values and the ban on 0x00 in 65-byte signatures are checked.
+- t08: an OP_SUCCESSx counts only if decoding reaches it; a push that runs past the end before it fails, and so does a missing or cut-off OP_PUSHDATA length.
+- t09: the CompactSize element count is part of the witness size; lengths above 4294967295 would take 9 bytes.
+- t10: an all-uppercase address is accepted, `hrp` is compared after lowercasing; the 90 character limit is enforced.
+- t11: after Blossom the floor in Halving is taken of the exact sum of both fractions, not of each one.
+- t12: `v7` and T, P, pqOutputs are ignored unless rev = 3 and v7; at rev 3 a transaction that is not v7 uses ceil(txInSize / 160); Ironwood actions count from rev 1.
+- t13: before NU5 a coinbase never expires, but the maximum of 499999999 still applies to it, because the text removes that bound for coinbase transactions only from NU5 on; from NU5 a coinbase needs nExpiryHeight = blockHeight and nothing else.
+- t14: an amount of 0 is valid; only ASCII digits are accepted.
+- t15: keys are compared case-sensitively (although RFC 5234 literals are case-insensitive); a key that does not fit the grammar, including an empty key, rejects the URI.
+- t15: unknown parameters without `req-` are allowed, but the two MUST rules (no duplicates, an address at the same paramindex) apply to them too.
+- t15: every key starting with `req-` other than `req-asset` counts as an unrecognized required parameter.
+- t16: a transaction that is not TRUC is only checked against rule 2 (no unconfirmed TRUC ancestor); its size is not limited here.
+- t17: the state machine in the code is followed, so timeout is checked before starttime and before the vote count.
+- t18: heights 1 to 16 give the single byte 0x51 to 0x60.
+- t19: outside the first block of a period, 0x1d00ffff is mandatory if time > prevTime + 1200, otherwise the network difficulty is mandatory; time > prevMTP is checked for every block.
+- t21: "immediately preceded" means the opcode before it in the same script; the three scripts are counted separately.
+- t22: a control block whose first byte has its last bit 0 makes validation fail ("must be 1"), for every leaf version.

@@ -1,0 +1,146 @@
+{
+ "t01": {
+  "title": "BIP 66, strict DER signature encoding",
+  "parameters": "sig : List Nat",
+  "result": "Bool",
+  "description": "`sig` is the byte vector (each element 0..255), never empty. Return true iff it has a valid strict DER encoding."
+ },
+ "t02": {
+  "title": "BIP 65, OP_CHECKLOCKTIMEVERIFY",
+  "parameters": "top : Option Int) (nLockTime nSequence : Nat",
+  "result": "Bool",
+  "description": "`top` is the top stack item as a number (`none` = the stack is empty). An nLockTime value below 500000000 is a block height, any other value is a timestamp; the same reading applies to the stack item. `nLockTime` and `nSequence` are 32-bit values. Return true iff script execution continues, false iff it terminates with an error."
+ },
+ "t03": {
+  "title": "BIP 112, OP_CHECKSEQUENCEVERIFY",
+  "parameters": "top : Option Int) (txVersion nSequence : Nat",
+  "result": "Bool",
+  "description": "`top` is the top stack item as a number (`none` = the stack is empty); it can be up to 5 bytes long, so it can exceed 32 bits. `nSequence` is a 32-bit value, `txVersion` is the transaction version read as unsigned. Return true iff script execution continues, false iff it terminates with an error."
+ },
+ "t04": {
+  "title": "BIP 68, relative lock-time",
+  "parameters": "txVersion nSequence coinHeight spendHeight coinPrevMTP spendPrevMTP : Nat",
+  "result": "Bool",
+  "description": "`coinHeight` is the height of the block that mined the output being spent and `coinPrevMTP` the median-time-past of the block before it. `spendHeight` is the height of the block that would include the spending transaction and `spendPrevMTP` the median-time-past of the block before that one. Not a coinbase. Return true iff the rule allows this input in that block."
+ },
+ "t05": {
+  "title": "BIP 113, median time past and transaction finality",
+  "parameters": "nLockTime height : Nat) (prevTimes : List Nat) (sequences : List Nat",
+  "result": "Bool",
+  "description": "Existing rule IsFinalTx, unchanged by this BIP: a transaction with nLockTime 0 is final; an nLockTime below 500000000 is a block height, any other value is a timestamp; a transaction whose nLockTime is not yet passed is still final if every input has nSequence 0xffffffff. `height` is the height of the block that would include the transaction, `prevTimes` the timestamps of all blocks before it, newest first (at least one). `sequences` are the nSequence values of the inputs (at least one). Return true iff the transaction may be included after activation of the BIP."
+ },
+ "t06": {
+  "title": "BIP 141, witness program",
+  "parameters": "spk : List Nat",
+  "result": "Nat",
+  "description": "`spk` is a scriptPubKey as bytes. Return 0 if it is not a native witness program, 1 if it is P2WPKH, 2 if it is P2WSH, 3 if it is a witness program whose spending must fail because of its size, 4 if it is a witness program with a version reserved for future extensions."
+ },
+ "t07": {
+  "title": "BIP 341, structure of a taproot spend",
+  "parameters": "witness : List (List Nat)",
+  "result": "Nat",
+  "description": "`witness` is the witness stack of an input that spends a taproot output, bottom element first, each element a byte list. Decide only what the structure decides: assume every signature, curve, hash and commitment check that depends on cryptography succeeds, and that every SIGHASH_SINGLE has a corresponding output. Return 0 if validation fails, 1 if it is a valid key path spend, 2 if it is a script path spend with leaf version 0xc0, 3 if it is a script path spend with another leaf version."
+ },
+ "t08": {
+  "title": "BIP 342, decoding a tapscript",
+  "parameters": "script : List Nat",
+  "result": "Nat",
+  "description": "`script` is the tapscript as bytes. Push opcodes: 1..75 push that many following bytes; 76, 77, 78 (OP_PUSHDATA1/2/4) are followed by a 1, 2 or 4 byte little-endian length and then that many bytes; every other opcode is a single byte. Return 1 if validation succeeds because of this step, 0 if it fails in this step, 2 if the script passes on to the next step."
+ },
+ "t09": {
+  "title": "BIP 342, signature operation budget",
+  "parameters": "witnessItemSizes : List Nat) (executedSigSizes : List Nat",
+  "result": "Bool",
+  "description": "`witnessItemSizes` are the byte sizes of all elements of the input's witness, in order. The witness is serialized as a CompactSize element count followed by, for each element, a CompactSize length and the bytes; CompactSize takes 1 byte below 253, 3 bytes up to 65535, 5 bytes up to 4294967295. `executedSigSizes` are the byte sizes of the signature argument of each executed signature opcode, in order. Return true iff the script does not fail because of this limit."
+ },
+ "t10": {
+  "title": "BIP 173 and BIP 350, segwit addresses",
+  "parameters": "hrp : List Nat) (addr : List Nat",
+  "result": "Option (Nat × List Nat)",
+  "description": "`hrp` is the expected human-readable part in lowercase (\"bc\" or \"tb\") and `addr` the address, both as ASCII codes. Return `some (witness version, witness program bytes)` iff `addr` is a valid segwit address for that human-readable part, otherwise `none`. Enforce the size rule for version 0 programs from BIP 141 (20 or 32 bytes)."
+ },
+ "t11": {
+  "title": "ZIP 208, Zcash block subsidy",
+  "parameters": "height : Nat",
+  "result": "Nat",
+  "description": "Mainnet constants: SlowStartInterval = 20000 blocks, SlowStartShift = SlowStartInterval / 2, MaxBlockSubsidy = 1250000000 zatoshis, SlowStartRate = MaxBlockSubsidy / SlowStartInterval, BlossomActivationHeight = 653600. Return BlockSubsidy(height) in zatoshis, following only this ZIP."
+ },
+ "t12": {
+  "title": "ZIP 317, conventional fee",
+  "parameters": "rev : Nat) (v7 : Bool) (txInSize txOutSize legacyInSize pqInSize pqOutputs nJoinSplit nSpendsSapling nOutputsSapling nActionsOrchard nActionsIronwood : Nat",
+  "result": "Nat",
+  "description": "`rev` is the revision in force (0..3), `v7` whether the transaction is a v7 transaction (only used with rev = 3). `txInSize` and `txOutSize` are the sizes in bytes of the tx_in and tx_out fields (for v7: `txOutSize` is the size of the tx_out field in the effecting data and `txInSize` is 0). `legacyInSize` is T, `pqInSize` is P, `pqOutputs` is the number of PQ outputs (all three are 0 unless v7). Contributions that are not in force yet come with a count of 0 only if the transaction has none, so check the revision yourself. Return the conventional fee in zatoshis."
+ },
+ "t13": {
+  "title": "ZIP 203, transaction expiry",
+  "parameters": "nu5 isCoinbase : Bool) (nExpiryHeight blockHeight : Nat",
+  "result": "Bool",
+  "description": "`nu5` says whether NU5 is active at `blockHeight`. Return true iff a transaction with this nExpiryHeight is allowed, as far as this ZIP is concerned, in the block at `blockHeight`."
+ },
+ "t14": {
+  "title": "ZIP 321, amount values",
+  "parameters": "s : String",
+  "result": "Option Nat",
+  "description": "`s` is the text after `amount=`. Return `some` amount in zatoshis (1 ZEC = 100000000 zatoshis) iff the value is valid, otherwise `none`."
+ },
+ "t15": {
+  "title": "ZIP 321, parameter keys",
+  "parameters": "keys : List String",
+  "result": "Bool",
+  "description": "`keys` are the parameter keys (everything left of `=`, including a paramindex) of a URI of the form `zcash:?key=value&key=value...`, in order, at least one. Assume every value is well-formed for its key. The parser knows exactly the parameters named in the grammar (address, amount, req-asset, memo, message, label). Return true iff the URI must not be rejected."
+ },
+ "t16": {
+  "title": "BIP 431, TRUC transactions",
+  "parameters": "isTruc : Bool) (vsize : Nat) (ancestors : List (Bool × Nat)",
+  "result": "Bool",
+  "description": "A new transaction arrives at the mempool. `vsize` is its sigop-adjusted virtual size. `ancestors` lists all its unconfirmed ancestors; for each one: whether it is TRUC, and how many unconfirmed descendants it already has in the mempool (without the new transaction and without counting itself). Ignore fees, replacement and all rules outside this text. Return true iff rules 2 to 5 allow the new transaction."
+ },
+ "t17": {
+  "title": "BIP 9, version bits",
+  "parameters": "bit starttime timeout threshold : Nat) (periods : List (Nat × List (Nat × Nat))",
+  "result": "Nat",
+  "description": "`periods` describes the completed retarget periods from the genesis block on, oldest first: for each, the median-time-past of its last block and its blocks grouped by nVersion as (nVersion, number of blocks). Return the state of the next block (the first one after these periods): 0 DEFINED, 1 STARTED, 2 LOCKED_IN, 3 ACTIVE, 4 FAILED. An empty list means the genesis block itself."
+ },
+ "t18": {
+  "title": "BIP 34, height in the coinbase",
+  "parameters": "height : Nat",
+  "result": "List Nat",
+  "description": "Return the bytes that the coinbase scriptSig must start with for the block at `height` (at least 1)."
+ },
+ "t19": {
+  "title": "BIP 94, testnet4 block rules",
+  "parameters": "height time prevTime prevMTP bits networkBits : Nat",
+  "result": "Bool",
+  "description": "`time` and `bits` are the nTime and nBits of the block at `height` (at least 1), `prevTime` is the nTime of the previous block, `prevMTP` the median-time-past of the previous block (existing restriction: a block time must be greater than it). `networkBits` is the actual network difficulty that applies to this block, in nBits form. Return true iff the time and nBits of the block follow these rules."
+ },
+ "t20": {
+  "title": "BIP 54, timestamps and coinbase",
+  "parameters": "height time prevTime periodFirstTime cbLockTime cbSequence : Nat",
+  "result": "Bool",
+  "description": "`time` is the timestamp of the block at `height` (at least 1), `prevTime` that of the previous block, `periodFirstTime` that of the first block of the current 2016-block period. `cbLockTime` and `cbSequence` are the nLockTime and nSequence of the coinbase transaction. Return true iff the block satisfies the new rules on timestamps and on the coinbase transaction."
+ },
+ "t21": {
+  "title": "BIP 54, signature operation limit",
+  "parameters": "inputs : List (List Nat × List Nat × Option (List Nat))",
+  "result": "Bool",
+  "description": "One entry per input of a non-coinbase transaction: the opcodes of the scriptSig, the opcodes of the previous output's scriptPubKey, and, if that output is P2SH, the opcodes of the redeemScript. Pushed data is left out, only the opcode numbers are listed: OP_1..OP_16 are 81..96, CHECKSIG 172, CHECKSIGVERIFY 173, CHECKMULTISIG 174, CHECKMULTISIGVERIFY 175. Return true iff the transaction respects the limit on signature operations."
+ },
+ "t22": {
+  "title": "BIP 360, spending a P2MR output",
+  "parameters": "witness : List (List Nat)",
+  "result": "Nat",
+  "description": "`witness` is the witness stack of an input that spends a P2MR output, bottom element first, each element a byte list. Assume the Merkle root always matches and that the script itself succeeds. Return 0 if validation fails, 1 if the script is executed under the BIP 342 rules, 2 if it is a future leaf version that must succeed."
+ },
+ "t23": {
+  "title": "Ethereum consensus specification, justification and finalization",
+  "parameters": "currentEpoch oldPrevJustified oldCurJustified oldFinalized : Nat) (bits : List Bool) (totalActive prevTarget curTarget : Nat",
+  "result": "Nat × Nat × Nat × List Bool",
+  "description": "Checkpoints are given by their epoch only. `bits` is `state.justification_bits` (4 entries, index 0 first). JUSTIFICATION_BITS_LENGTH = 4, GENESIS_EPOCH = 0; get_previous_epoch returns the current epoch minus 1, but GENESIS_EPOCH if the current epoch is GENESIS_EPOCH. `totalActive`, `prevTarget`, `curTarget` are the three balances. Return (previous_justified epoch, current_justified epoch, finalized epoch, justification bits) after `process_justification_and_finalization`."
+ },
+ "t24": {
+  "title": "Ethereum consensus specification (Electra), exit queue",
+  "parameters": "currentEpoch earliestExitEpoch exitBalanceToConsume totalActive exitBalance : Nat",
+  "result": "Nat × Nat",
+  "description": "Constants: MIN_PER_EPOCH_CHURN_LIMIT_ELECTRA = 128000000000, MAX_PER_EPOCH_ACTIVATION_EXIT_CHURN_LIMIT = 256000000000, CHURN_LIMIT_QUOTIENT = 65536, EFFECTIVE_BALANCE_INCREMENT = 1000000000, MAX_SEED_LOOKAHEAD = 4. `totalActive` is get_total_active_balance(state). All values are unsigned 64-bit integers; an overflow or underflow makes the call invalid, which does not happen for the inputs used here. Return (state.earliest_exit_epoch, state.exit_balance_to_consume) after `compute_exit_epoch_and_update_churn(state, exitBalance)`."
+ }
+}

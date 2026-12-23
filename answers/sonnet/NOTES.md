@@ -1,0 +1,15 @@
+- t01: R or S equal to a lone 0x00 is rejected (zero is not positive; the null byte has no high-bit successor), though the well-known reference code accepts it.
+- t03: the BIP 68 mask (0xffff) applies to both the stack item and nSequence; the type is bit 22 of each.
+- t04: versions below 2 and a zero lock value are always allowed; otherwise "n after" means >= (height or MTP difference).
+- t05: "passed" means nLockTime strictly less than the block height or the median time past.
+- t07: the script itself is not executed; only the witness structure, signature length/hash type and leaf version count.
+- t13: before NU5 a coinbase expiry is ignored for expiry but still bounded by 499999999 (NU5 is what "removes" the bound).
+- t14: more than 8 fraction digits is invalid even if the extra ones are zeros.
+- t15: ABNF (RFC 5234) literals are case-insensitive, so "Amount" is amount and "REQ-x" is a required parameter; unknown names stay case-sensitive.
+- t15: the duplicate and needs-an-address rules apply to ignored unknown parameters too; a key outside the grammar (e.g. "a.0") rejects the URI.
+- t17: nVersion is taken as the unsigned 32-bit value; block counts of matching groups are summed.
+- t18: heights 1-16 are encoded as OP_1..OP_16 (the BIP's minimal CScript form), ignoring that mainnet activated much later.
+- t19: the median-time-past restriction is enforced for every block; a non-exception block must use networkBits.
+- t21: "immediately preceded" is judged within the same script only.
+- t22: an even control byte fails ("must be 1").
+- t23: GENESIS_EPOCH + 1 guard returns the inputs unchanged.

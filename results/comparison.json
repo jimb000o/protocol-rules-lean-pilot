@@ -1,0 +1,842 @@
+{
+ "t01": {
+  "rule": "BIP 66, strict DER signature encoding",
+  "chosen inputs": 126,
+  "random inputs": 1106,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 3,
+    "shortest": [
+     [
+      48,
+      6,
+      2,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0
+     ]
+    ],
+    "results": [
+     false,
+     true
+    ]
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 3,
+    "shortest": [
+     [
+      48,
+      6,
+      2,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0
+     ]
+    ],
+    "results": [
+     true,
+     false
+    ]
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 3,
+    "shortest": [
+     [
+      48,
+      6,
+      2,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0
+     ]
+    ],
+    "results": [
+     false,
+     true
+    ]
+   }
+  }
+ },
+ "t02": {
+  "rule": "BIP 65, OP_CHECKLOCKTIMEVERIFY",
+  "chosen inputs": 504,
+  "random inputs": 936,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t03": {
+  "rule": "BIP 112, OP_CHECKSEQUENCEVERIFY",
+  "chosen inputs": 2600,
+  "random inputs": 999,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t04": {
+  "rule": "BIP 68, relative lock-time",
+  "chosen inputs": 515,
+  "random inputs": 1203,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 14,
+    "shortest": [
+     2,
+     0,
+     999,
+     80,
+     1000000000,
+     1000000000
+    ],
+    "results": [
+     true,
+     false
+    ]
+   },
+   "haiku": {
+    "inputs": 14,
+    "shortest": [
+     2,
+     0,
+     999,
+     80,
+     1000000000,
+     1000000000
+    ],
+    "results": [
+     true,
+     false
+    ]
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 14,
+    "shortest": [
+     2,
+     0,
+     999,
+     80,
+     1000000000,
+     1000000000
+    ],
+    "results": [
+     false,
+     true
+    ]
+   },
+   "opus and haiku": {
+    "inputs": 14,
+    "shortest": [
+     2,
+     0,
+     999,
+     80,
+     1000000000,
+     1000000000
+    ],
+    "results": [
+     false,
+     true
+    ]
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t05": {
+  "rule": "BIP 113, median time past and transaction finality",
+  "chosen inputs": 611,
+  "random inputs": 1365,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t06": {
+  "rule": "BIP 141, witness program",
+  "chosen inputs": 156,
+  "random inputs": 890,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t07": {
+  "rule": "BIP 341, structure of a taproot spend",
+  "chosen inputs": 268,
+  "random inputs": 659,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t08": {
+  "rule": "BIP 342, decoding a tapscript",
+  "chosen inputs": 378,
+  "random inputs": 212,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t09": {
+  "rule": "BIP 342, signature operation budget",
+  "chosen inputs": 1024,
+  "random inputs": 1167,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t10": {
+  "rule": "BIP 173 and BIP 350, segwit addresses",
+  "chosen inputs": 333,
+  "random inputs": 1243,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t11": {
+  "rule": "ZIP 208, Zcash block subsidy",
+  "chosen inputs": 91,
+  "random inputs": 149,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t12": {
+  "rule": "ZIP 317, conventional fee",
+  "chosen inputs": 1119,
+  "random inputs": 1464,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t13": {
+  "rule": "ZIP 203, transaction expiry",
+  "chosen inputs": 340,
+  "random inputs": 657,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 260,
+    "shortest": [
+     true,
+     false,
+     1,
+     3
+    ],
+    "results": [
+     true,
+     false
+    ]
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 260,
+    "shortest": [
+     true,
+     false,
+     1,
+     3
+    ],
+    "results": [
+     false,
+     true
+    ]
+   },
+   "sonnet and haiku": {
+    "inputs": 260,
+    "shortest": [
+     true,
+     false,
+     1,
+     3
+    ],
+    "results": [
+     false,
+     true
+    ]
+   }
+  }
+ },
+ "t14": {
+  "rule": "ZIP 321, amount values",
+  "chosen inputs": 54,
+  "random inputs": 306,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t15": {
+  "rule": "ZIP 321, parameter keys",
+  "chosen inputs": 188,
+  "random inputs": 669,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 28,
+    "shortest": [
+     [
+      "adDress.2"
+     ]
+    ],
+    "results": [
+     true,
+     false
+    ]
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 28,
+    "shortest": [
+     [
+      "adDress.2"
+     ]
+    ],
+    "results": [
+     false,
+     true
+    ]
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 28,
+    "shortest": [
+     [
+      "adDress.2"
+     ]
+    ],
+    "results": [
+     true,
+     false
+    ]
+   }
+  }
+ },
+ "t16": {
+  "rule": "BIP 431, TRUC transactions",
+  "chosen inputs": 160,
+  "random inputs": 429,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t17": {
+  "rule": "BIP 9, version bits",
+  "chosen inputs": 254,
+  "random inputs": 1278,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t18": {
+  "rule": "BIP 34, height in the coinbase",
+  "chosen inputs": 42,
+  "random inputs": 52,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 16,
+    "shortest": [
+     1
+    ],
+    "results": [
+     [
+      1,
+      1
+     ],
+     [
+      81
+     ]
+    ]
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 16,
+    "shortest": [
+     1
+    ],
+    "results": [
+     [
+      81
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "sonnet and haiku": {
+    "inputs": 16,
+    "shortest": [
+     1
+    ],
+    "results": [
+     [
+      81
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "t19": {
+  "rule": "BIP 94, testnet4 block rules",
+  "chosen inputs": 819,
+  "random inputs": 1370,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t20": {
+  "rule": "BIP 54, timestamps and coinbase",
+  "chosen inputs": 297,
+  "random inputs": 1363,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t21": {
+  "rule": "BIP 54, signature operation limit",
+  "chosen inputs": 33,
+  "random inputs": 852,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t22": {
+  "rule": "BIP 360, spending a P2MR output",
+  "chosen inputs": 200,
+  "random inputs": 558,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t23": {
+  "rule": "Ethereum consensus specification, justification and finalization",
+  "chosen inputs": 371,
+  "random inputs": 1488,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ },
+ "t24": {
+  "rule": "Ethereum consensus specification (Electra), exit queue",
+  "chosen inputs": 1190,
+  "random inputs": 1288,
+  "differs from the reference": {
+   "opus": {
+    "inputs": 0
+   },
+   "sonnet": {
+    "inputs": 0
+   },
+   "haiku": {
+    "inputs": 0
+   }
+  },
+  "pairs of answers that differ": {
+   "opus and sonnet": {
+    "inputs": 0
+   },
+   "opus and haiku": {
+    "inputs": 0
+   },
+   "sonnet and haiku": {
+    "inputs": 0
+   }
+  }
+ }
+}

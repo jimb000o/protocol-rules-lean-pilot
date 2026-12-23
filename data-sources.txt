@@ -1,0 +1,31 @@
+# The source documents of the 24 rules. Nothing here is copied into this repository: run.sh downloads each file
+# into cache/ (ignored by git) and checks its SHA-256 before use.
+# Columns: SHA-256, local name, path in the source repository, licence named in the document.
+#
+# source bitcoin/bips 79c931ea252c154f3afee2e2ca2c174f329e97cc
+0ffa7b1ad84e1f32c7499d8a8756721c737037cbc91c825d05d11640ed5fedda bip-0009.mediawiki bip-0009.mediawiki public domain
+8eeb7d69f8f3cf583400a9edbf9cfa2167ced30411e1663648e96aa8ee6d4361 bip-0034.mediawiki bip-0034.mediawiki none stated
+30c4daf0844ceba16e0d909fa89f69c5103dce5f4e436816f47a4e1052564b04 bip-0054.md bip-0054.md CC0-1.0
+717400aef7789a795bbc86a67e0f40ea94966aea13975052e1fc31a047207399 bip-0065.mediawiki bip-0065.mediawiki public domain
+c42d25a3aa18341212c53065131d415f6ed3bb10166a63def9002f300c98a3be bip-0066.mediawiki bip-0066.mediawiki BSD-2-Clause
+ec5a50cc66fff7b4e4bc1f2e24587d7876649d1b5329ef73ffa2e5a3f647281b bip-0068.mediawiki bip-0068.mediawiki none stated
+6a490d6266f2dc640ca3e16645fd49f593a07aec8e882cdb8e5fa96f1ca898ab bip-0094.mediawiki bip-0094.mediawiki CC0-1.0
+61022872545daeb779ef5d38f769d7a155c0f85333653b20c83b0a2329b523c4 bip-0112.mediawiki bip-0112.mediawiki public domain
+f0643ba529837a673015a37287c21972bfa24cebfdc67e2844c6ad8d51d1ea69 bip-0113.mediawiki bip-0113.mediawiki public domain
+d72409335872a32494f75e7547589abf4b3b23b6beebe6bc6999c7a84b135e2c bip-0141.mediawiki bip-0141.mediawiki public domain
+b19eab06b264bbd15ad7f7d640fa34de8f4a8809fba8a6ecc3e165545b27a543 bip-0173.mediawiki bip-0173.mediawiki BSD-2-Clause
+463690d4c409587759c0ff6e8b8fc3a2bf6cb2cdda0c06ff193d317e0ed898ec bip-0341.mediawiki bip-0341.mediawiki BSD-3-Clause
+29641340adec741b695be99ae3dc6e2fd025ea6566f9d6c2544ed5d47db4d822 bip-0342.mediawiki bip-0342.mediawiki BSD-3-Clause
+94b0018abd4e674ee8ef4d13844394e43cd5803fc28895b3e5f7317fca376b3b bip-0350.mediawiki bip-0350.mediawiki BSD-2-Clause
+d67c5ad1dc88b6c7f8b7034850679b5e468e61d6925bba20422a361ce080ba36 bip-0360.mediawiki bip-0360.mediawiki BSD-3-Clause
+0d1420a7f26f3e6be002da06bc8afae358b25ec468d32dccf2ea086bd8f95f5a bip-0431.mediawiki bip-0431.mediawiki BSD-3-Clause
+#
+# source zcash/zips f6b052c5ce755ad1d37e3b192c42c1e302b39a09
+c5f1e18a79c5f64062f5b0a7a53600706f73a8a77888046c3c3df20c3e944f06 zip-0203.rst zips/zip-0203.rst MIT
+82770e71df38e1078aff98f3f273d2ecbd1e99bbbc3e68c0fb5ac6d14c5c8c64 zip-0208.rst zips/zip-0208.rst MIT
+c6d506deb5327c099c3bf14a3b8b7b67791379736138de789675a41b1730525a zip-0317.rst zips/zip-0317.rst MIT
+0b45f783fadd9b1684119de265283e036cb8967c42c436771dae9e3c059a5bd2 zip-0321.rst zips/zip-0321.rst MIT
+#
+# source ethereum/consensus-specs b0ed6f5e2ab2394043b97d2c45f70fc1d4f79dc5
+003cb1350f1387095cee4973e783fa11a5fbfbea3dc695c7475e8086f18fc79a eth-electra.md specs/electra/beacon-chain.md CC0-1.0 (LICENSE of the repository)
+abacdd96d4edc49705002ea3fcd4bf5f39ea6b7b6e06a77ab8cf89e138a7d3fb eth-phase0.md specs/phase0/beacon-chain.md CC0-1.0 (LICENSE of the repository)
